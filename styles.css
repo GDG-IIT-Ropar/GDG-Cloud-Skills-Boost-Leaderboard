@@ -1,0 +1,82 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f5f5f5;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h1 {
+    text-align: center;
+    color: #1a73e8;
+    margin-bottom: 30px;
+}
+
+.leaderboard {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.leaderboard-header, .leaderboard-entry {
+    display: grid;
+    grid-template-columns: 80px 2fr 1fr 1fr 1fr;
+    padding: 15px;
+    align-items: center;
+}
+
+.leaderboard-header {
+    background-color: #1a73e8;
+    color: white;
+    font-weight: bold;
+}
+
+.leaderboard-entry {
+    border-bottom: 1px solid #eee;
+    transition: background-color 0.2s;
+}
+
+.leaderboard-entry:hover {
+    background-color: #f8f9fa;
+}
+
+.rank {
+    text-align: center;
+    font-weight: bold;
+}
+
+.badges, .games {
+    text-align: center;
+}
+
+.profile a {
+    color: #1a73e8;
+    text-decoration: none;
+}
+
+.profile a:hover {
+    text-decoration: underline;
+}
+
+/* Add some color to top 3 ranks */
+.leaderboard-entry[data-rank="1"] .rank {
+    color: #FFD700;
+}
+
+.leaderboard-entry[data-rank="2"] .rank {
+    color: #C0C0C0;
+}
+
+.leaderboard-entry[data-rank="3"] .rank {
+    color: #CD7F32;
+}
