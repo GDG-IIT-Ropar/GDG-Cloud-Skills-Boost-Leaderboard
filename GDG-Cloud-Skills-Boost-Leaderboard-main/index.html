@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GDG Cloud Leaderboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+      <!-- Dark top banner -->
+  <div class="top-banner">
+    <div> </div>
+    <div class="right">Google Skill boost Programme Leaderboard ~as on October 10</div>
+  </div>
+
+  <!-- White header -->
+  <div class="header",style="margin-top: 60px;">
+    <img src="data/images.png" alt="GDG Logo">
+    <div class="header-text">
+      <h2>Google Developer Group On Campus</h2>
+      <p>Indian Institute of Technology Ropar</p>
+    </div>
+  </div>
+
+
+       
+        <div class="leaderboard",style="margin-top: 60px;">
+            <div class="leaderboard-header">
+                <div class="rank">Rank</div>
+                <div class="name">Name</div>
+                <div class="badges">Skill Badges</div>
+                <div class="games">Arcade Games</div>
+                <div class="profile">Profile</div>
+            </div>
+            <div id="leaderboard-entries">
+                <!-- Entries will be added here by JavaScript -->
+            </div>
+        </div>
+
+    </div>
+    <footer style="text-align: center; padding: 20px; background-color: #f0f0f0; color: #555;">@Gdg IIT Ropar, Website Developed by: Bhavya Goel, Vedant Singh Bedi
+</footer>
+
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <script>
+    // Confetti will blast for 3 seconds
+    const duration = 7 * 1000; // 3 seconds
+    const animationEnd = Date.now() + duration;
+
+    const vibrantColors = [
+      '#ff0000', // red
+      '#00ff00', // lime green
+      '#0000ff', // blue
+      '#ffff00', // yellow
+      '#ff00ff', // magenta
+      '#00ffff', // cyan
+      '#ff6600', // orange
+      '#ff1493'  // deep pink
+    ];
+
+    const defaults = {
+      colors: vibrantColors,
+      startVelocity: 30,
+      spread: 360,
+      ticks: 60,
+      zIndex: 1000
+    };
+
+    function randomInRange(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    const interval = setInterval(function() {
+      const timeLeft = animationEnd - Date.now();
+
+      if (timeLeft <= 0) {
+        return clearInterval(interval);
+      }
+
+      const particleCount = 110 * (timeLeft / duration);
+
+      // Blast confetti from the left
+      confetti({
+        ...defaults,
+        particleCount,
+        origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 }
+      });
+
+      // And from the right
+      confetti({
+        ...defaults,
+        particleCount,
+        origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 }
+      });
+    }, 250);
+  </script>
+</body>
+</html>
